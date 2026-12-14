@@ -37,6 +37,8 @@ final class LoginLinkController extends AbstractController
         TranslatorInterface $translator,
         #[Autowire('%app.mail_from%')]
         string $mailFrom,
+        #[Autowire('%env(DEFAULT_URI)%')]
+        string $publicUri,
     ): Response {
         if (false === $this->isCsrfTokenValid('login_link', $request->request->getString('_token'))) {
             throw $this->createAccessDeniedException('Invalid CSRF token.');
@@ -46,7 +48,12 @@ final class LoginLinkController extends AbstractController
         $user = '' === $email ? null : $users->findOneByEmail($email);
 
         if (null !== $user) {
-            $details = $loginLinkHandler->createLoginLink($user);
+            // Built against the configured public address, never the one the
+            // request claims: Host and X-Forwarded-Host are whatever the sender
+            // put there, and the hash does not cover the host. A link minted
+            // for evil.example would hand a still-valid token to whoever runs
+            // evil.example the moment the victim clicks it.
+            $details = $loginLinkHandler->createLoginLink($user, Request::create($publicUri));
 
             $mailer->send(
                 new TemplatedEmail()
