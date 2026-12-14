@@ -9,6 +9,14 @@ framework:
     trusted_proxies: '%env(TRUSTED_PROXIES)%'
     trusted_headers: ['x-forwarded-for', 'x-forwarded-host', 'x-forwarded-proto', 'x-forwarded-port']
 
+    # The host the app answers to, whether it arrives in Host or — through a
+    # trusted proxy — in X-Forwarded-Host. Apache appends to a client-supplied
+    # X-Forwarded-Host instead of replacing it, and Symfony reads the first
+    # value, so without this list any visitor picks the host the app believes
+    # it has. Anything else gets a 400 before a controller runs. See
+    # HostPatternEnvVarProcessor for the format.
+    trusted_hosts: '%env(host_patterns:TRUSTED_HOSTS)%'
+
     # Note that the session will be started ONLY if you read or write from it.
     session: true
 
