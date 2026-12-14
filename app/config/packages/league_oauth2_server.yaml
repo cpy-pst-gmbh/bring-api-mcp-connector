@@ -18,10 +18,10 @@ league_oauth2_server:
         # Carries the owning user, so connectors can be created and revoked
         # from the account page.
         classname: App\Entity\OAuthClient
-        # Client secrets go through the password hasher. The bundle still
-        # defaults to plaintext for BC and deprecates it; existing secrets are
-        # migrated with league:oauth2-server:rehash-client-secrets.
-        allow_plaintext_secrets: false
+        # Client secrets always go through the password hasher: since 2.0 the
+        # bundle has no plaintext mode left to switch off. A secret stored in
+        # plaintext by an older version no longer authenticates until
+        # league:oauth2-server:rehash-client-secrets has run.
     scopes:
         available: ['bring']
         default: ['bring']
