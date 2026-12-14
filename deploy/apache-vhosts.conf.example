@@ -70,6 +70,12 @@
     # connector alike; with one it reads as "later", which is what it is.
     Header always set Retry-After "120" "expr=%{REQUEST_STATUS} == 503"
 
+    # mod_proxy appends to an X-Forwarded-Host the client sent instead of
+    # replacing it, and Symfony reads the first value — the client's. Drop it
+    # so the only one left is the Host this vhost actually matched. The app's
+    # TRUSTED_HOSTS is the real guard; this keeps the header honest anyway.
+    RequestHeader unset X-Forwarded-Host early
+
     ProxyPreserveHost On
     ProxyPass        / http://127.0.0.1:8000/
     ProxyPassReverse / http://127.0.0.1:8000/
