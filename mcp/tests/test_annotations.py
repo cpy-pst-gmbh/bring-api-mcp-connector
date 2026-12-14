@@ -29,8 +29,8 @@ async def test_all_four_hints_are_set(name):
     hints = tool.annotations
 
     assert (
-        hints.readOnlyHint,
-        hints.destructiveHint,
-        hints.idempotentHint,
-        hints.openWorldHint,
+        hints.read_only_hint,
+        hints.destructive_hint,
+        hints.idempotent_hint,
+        hints.open_world_hint,
     ) == EXPECTED[name]
