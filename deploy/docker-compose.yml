@@ -28,6 +28,10 @@ services:
       # that into the discovery documents and the login links.
       TRUSTED_PROXIES: "${TRUSTED_PROXIES:-172.16.0.0/12}"
       DEFAULT_URI: "${BASE_URL}"
+      # The public name, plus "app" for the MCP container's calls over the
+      # compose network and 127.0.0.1 for update.sh's health check. Any other
+      # Host or X-Forwarded-Host is refused.
+      TRUSTED_HOSTS: "${BASE_URL},app,127.0.0.1"
       MCP_ENDPOINT: "${MCP_BASE_URL}/mcp"
       MCP_HEALTH_URL: "http://bring-mcp:8080/.well-known/oauth-protected-resource/mcp"
       MAILER_DSN: "${MAILER_DSN}"
